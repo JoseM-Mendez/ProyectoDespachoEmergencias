@@ -14,4 +14,22 @@ public class Prioridad {
         Collections.sort(copia);
         return copia;
     }
+
+    public Incidentes extraerMasUrgente() {
+        return cola.poll();
+    }
+
+    public Incidentes cancelarDeCola(int id) {
+        for (Incidentes incidente : cola) {
+            if (incidente.getId() == id) {
+                cola.remove(incidente);
+                return incidente;
+            }
+        }
+        return null;
+    }
+
+    public boolean estaVacia() {
+        return cola.isEmpty();
+    }
 }

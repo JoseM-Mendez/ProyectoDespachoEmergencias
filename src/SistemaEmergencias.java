@@ -27,4 +27,19 @@ public class SistemaEmergencias {
     public ArrayList<Incidentes> listarCola() {
         return cola.listarOrdenado();
     }
+
+    public Incidentes despacharSiguiente() {
+        if (cola.estaVacia()) {
+            throw new IllegalStateException("No hay incidentes en la cola para despachar.");
+        }
+        return cola.extraerMasUrgente();
+    }
+
+    public String cancelarIncidente(int id) {
+        Incidentes cancelado = cola.cancelarDeCola(id);
+        if (cancelado == null) {
+            throw new IllegalArgumentException("El incidente #" + id + " no está en la cola.");
+        }
+        return "Incidente #" + cancelado.getId() + " cancelado.";
+    }
 }
