@@ -33,13 +33,10 @@ El sistema se enfoca en la **clasificación, priorización, asignación algorít
 
 | Módulo | Responsable(s) | Propósito y Operaciones Principales |
 | :--- | :--- | :--- |
-| **M1: Recepción y Clasificación de Incidentes** | Juan Diego Hurtado | Registra llamadas entrantes, clasifica por tipo y gravedad, filtra reportes que no corresponden a emergencias (gestión ciudadana) y detecta llamadas duplicadas. |
-| **M2: Priorización y Cola de Despacho** | Lucas Aguinaga | Administra la cola prioritaria de despacho. Soporta niveles de prioridad (1 a 4, siendo 1 riesgo vital inmediato). Si un incidente supera el tiempo máximo de espera, promueve su nivel (*aging*). Política FIFO para desempate en igualdad de prioridad. |
-| **M3: Unidades, Estaciones y Zonas** | Santiago Paredes | Administra los recursos (patrullas, ambulancias, motobombas), estaciones y zonas. Indexa unidades disponibles por tipo y zona para agilizar las consultas de disponibilidad. |
-| **M4: Asignación y Despacho** | Jose Mendez | Retira incidentes de la cola, evalúa unidades compatibles y disponibles más cercanas (menor tiempo estimado), formaliza el despacho y gestiona reasignaciones si una unidad asignada falla. |
-| **M5: Seguimiento y Reportes** | Remmy Arevalo (Ops. 1 y 3)<br>Cristopher Espinoza (Ops. 2, 4 y 5) | Registra marcas de tiempo y auditoría de eventos. Genera métricas de rendimiento (tiempo promedio de respuesta por zona/tipo) y exporta resúmenes estadísticos. |
+| **M1: Recepción y Clasificación de Incidentes** | Juan Diego Hurtado | Formulario con tipo (INCENDIO, DELITO, EMERGENCIA MEDICA, GESTION DE CIUDAD), gravedad (1 a 4), zona (7 zonas) y descripción; validación de campos; asignación automática de id correlativo. |
+| **M2: Priorización y Cola de Despacho** | Lucas Aguinaga | Cola de prioridad con desempate FIFO; listado ordenado en pantalla; despachar el siguiente más urgente; cancelar un incidente de la cola seleccionándolo con clic; lista de despachados ordenada.. |
+| M3, M4, M5 | Santiago Paredes, Remmy Arevalo, Jose Mendez, Cristopher Espinoza | Las clases Unidades, Despacho y Reportes existen vacías. En la GUI existen áreas de texto para unidades, tabla de tiempos y un botón 'Cerrar despacho seleccionado' sin lógica asociada. |
 
----
 
 ##  Arquitectura y Modelo de Clases (UML)
 
